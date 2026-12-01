@@ -1,0 +1,8 @@
+{
+  "name": "Remix VoxelMakers",
+  "description": "VOXL CRAFT — 1px Voxel Minecraft-style Survival Game built on the VOXL WebGL2 engine with biomes, caves, crafting, smelting, enchanting, mobs, Nether, and The End.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,1003 @@
+/* VOXL CRAFT — 1px Voxel Survival World-Native Chiseled Stone & Timber UI */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #16181c;
+  color: #f3efe6;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mc-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.mc-viewport-mount {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.mc-hud-mount {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.mc-screen-tint {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 11;
+  transition: background 120ms ease;
+}
+
+/* =====================================================================
+   TITLE SCREEN (Live World Camera Tour + Negative-Space Composition)
+   ===================================================================== */
+.mc-title-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: auto;
+  background: linear-gradient(
+    to bottom,
+    rgba(13, 18, 28, 0.56) 0%,
+    rgba(13, 18, 28, 0.14) 38%,
+    rgba(13, 18, 28, 0.18) 68%,
+    rgba(13, 18, 28, 0.72) 100%
+  );
+  padding: 2.5rem 2rem 1.5rem;
+}
+
+.mc-title-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.mc-title-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+.mc-title-svg {
+  width: min(440px, 88vw);
+  height: auto;
+  display: block;
+}
+
+.mc-title-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 410px;
+  padding: 1.25rem;
+  background: rgba(24, 22, 20, 0.86);
+  border: 2px solid #4d453b;
+  box-shadow: inset 0 2px 0 rgba(255, 245, 225, 0.12), 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.mc-title-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.mc-title-options {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 245, 225, 0.12);
+}
+
+.mc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  flex: 1;
+  font-size: 12px;
+  color: #cfc6b6;
+  font-weight: 600;
+}
+
+.mc-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 0.6rem;
+  background: #141312;
+  color: #f5f1e6;
+  border: 2px solid #49423a;
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+
+.mc-input:focus-visible {
+  outline: 2px solid #8ad957;
+  outline-offset: 1px;
+}
+
+.mc-mode-group {
+  display: flex;
+  gap: 4px;
+  background: #141312;
+  padding: 3px;
+  border: 2px solid #49423a;
+}
+
+.mc-seg-btn {
+  height: 30px;
+  padding: 0 0.75rem;
+  background: transparent;
+  color: #bfb5a4;
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mc-seg-btn.active {
+  background: #538a3b;
+  color: #ffffff;
+}
+
+.mc-title-hints {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: #e8e2d5;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+/* =====================================================================
+   CHISELED STONE BUTTONS
+   ===================================================================== */
+.mc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 1.25rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 2px solid #161412;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 90ms ease, background-color 120ms ease;
+}
+
+.mc-btn:active {
+  transform: translateY(1px);
+}
+
+.mc-btn:focus-visible {
+  outline: 2px solid #f4d365;
+  outline-offset: 2px;
+}
+
+.mc-btn-primary {
+  background: #4e9638;
+  color: #ffffff;
+  box-shadow: inset 0 2px 0 #76c959, inset 0 -3px 0 #316322;
+}
+
+.mc-btn-primary:hover {
+  background: #5aa842;
+}
+
+.mc-btn-secondary {
+  background: #4c4843;
+  color: #f3efe6;
+  box-shadow: inset 0 2px 0 #6e6961, inset 0 -3px 0 #2e2b28;
+}
+
+.mc-btn-secondary:hover {
+  background: #5c5751;
+}
+
+/* =====================================================================
+   ACTIVE GAMEPLAY HUD (>= 85% Unobstructed Viewport)
+   ===================================================================== */
+.mc-hud-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.mc-top-left {
+  position: fixed;
+  top: 12px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 6px 11px;
+  background: rgba(20, 19, 17, 0.78);
+  border: 2px solid #443e37;
+  font-size: 12px;
+  color: #dfd8ca;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.8);
+}
+
+.mc-meta-strong {
+  font-weight: 700;
+  color: #f6e7be;
+}
+
+.mc-meta-sep {
+  color: #7d7466;
+}
+
+.mc-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.mc-top-right {
+  position: fixed;
+  top: 12px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.mc-util-btn {
+  height: 32px;
+  padding: 0 10px;
+  background: rgba(34, 31, 28, 0.86);
+  color: #efe9dc;
+  border: 2px solid #524b42;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mc-util-btn:hover {
+  background: #4b453e;
+  color: #ffffff;
+}
+
+/* Boss Bar */
+.mc-boss-bar {
+  position: fixed;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(440px, 84vw);
+  text-align: center;
+}
+
+.mc-boss-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f5d6ff;
+  text-shadow: 0 1px 3px #000000;
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mc-boss-track {
+  width: 100%;
+  height: 10px;
+  background: #1b1124;
+  border: 2px solid #493261;
+}
+
+.mc-boss-fill {
+  height: 100%;
+  background: #c23ce8;
+  transition: width 120ms ease;
+}
+
+/* Toast Notification */
+.mc-toast {
+  position: fixed;
+  top: 56px;
+  right: 14px;
+  max-width: 310px;
+  padding: 9px 13px;
+  background: rgba(24, 22, 19, 0.94);
+  border: 2px solid #c99a3b;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.mc-toast-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f5d87d;
+}
+
+.mc-toast-sub {
+  font-size: 12px;
+  color: #e4ddd0;
+  margin-top: 2px;
+}
+
+/* Center Crosshair */
+.mc-crosshair {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.mc-ch-h {
+  position: absolute;
+  left: 2px;
+  top: 9px;
+  width: 16px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.85);
+}
+
+.mc-ch-v {
+  position: absolute;
+  left: 9px;
+  top: 2px;
+  width: 2px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.85);
+}
+
+.mc-mine-progress {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 6px;
+  background: rgba(15, 14, 13, 0.85);
+  border: 1px solid #696054;
+}
+
+.mc-mine-fill {
+  height: 100%;
+  background: #f0b840;
+}
+
+.mc-target-label {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  color: #f4efe3;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+
+/* Bottom Survival Dock */
+.mc-bottom-dock {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: min(472px, 96vw);
+  pointer-events: none;
+}
+
+.mc-held-caption {
+  font-size: 12px;
+  font-weight: 700;
+  color: #faf6eb;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+  letter-spacing: 0.01em;
+}
+
+.mc-vitals-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  padding: 0 2px;
+}
+
+.mc-vitals-left,
+.mc-vitals-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mc-vitals-right {
+  align-items: flex-end;
+}
+
+.mc-pip-row {
+  display: flex;
+  gap: 2px;
+}
+
+.mc-pip-svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.mc-xp-row {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.mc-xp-track {
+  width: 100%;
+  height: 7px;
+  background: #141913;
+  border: 2px solid #2b3328;
+}
+
+.mc-xp-fill {
+  height: 100%;
+  background: #66d94c;
+}
+
+.mc-xp-level {
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  transform: translateX(-50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 800;
+  color: #82f065;
+  text-shadow: 0 1px 3px #000000, 0 0 2px #000000;
+}
+
+.mc-hotbar {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 3px;
+  width: 100%;
+  padding: 4px;
+  background: rgba(24, 22, 20, 0.9);
+  border: 2px solid #4e473e;
+  pointer-events: auto;
+}
+
+.mc-hotbar-slot,
+.mc-inv-slot {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  min-width: 40px;
+  min-height: 40px;
+  background: #2b2824;
+  border: 2px solid #181614;
+  box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.45), inset -1px -1px 0 rgba(255, 255, 255, 0.08);
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f3efe6;
+}
+
+.mc-hotbar-slot.active {
+  border-color: #f5d873;
+  background: #3d3831;
+  box-shadow: 0 0 0 1px #f5d873;
+}
+
+.mc-inv-slot:hover {
+  background: #3b3630;
+}
+
+.mc-inv-slot.selected {
+  border-color: #6fe364;
+  background: #364533;
+}
+
+.mc-slot-key {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: #9e9688;
+  pointer-events: none;
+}
+
+.mc-slot-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mc-slot-inner.mc-enchanted {
+  box-shadow: inset 0 0 10px rgba(176, 94, 255, 0.65);
+}
+
+.mc-icon-svg {
+  width: 72%;
+  height: 72%;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.mc-slot-count {
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+.mc-dur-track {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 3px;
+  height: 3px;
+  background: #111111;
+}
+
+.mc-dur-fill {
+  height: 100%;
+}
+
+/* =====================================================================
+   MODALS (Inventory, Crafting, Furnace, Chest, Enchanting, Pause, Death)
+   ===================================================================== */
+.mc-modal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(12, 11, 10, 0.72);
+  pointer-events: auto;
+}
+
+.mc-modal-card {
+  width: min(460px, 95vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #22201d;
+  border: 2px solid #574f45;
+  box-shadow: inset 0 2px 0 rgba(255, 245, 225, 0.1), 0 18px 44px rgba(0, 0, 0, 0.65);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.mc-modal-wide {
+  width: min(860px, 96vw);
+}
+
+.mc-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #3c362f;
+  padding-bottom: 0.65rem;
+}
+
+.mc-modal-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #f7f2e7;
+}
+
+.mc-close-btn {
+  height: 32px;
+  padding: 0 12px;
+  background: #3a3530;
+  color: #efe9dc;
+  border: 2px solid #595147;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mc-close-btn:hover {
+  background: #4e4740;
+}
+
+.mc-section-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #c2b9a8;
+}
+
+.mc-inv-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1.15rem;
+}
+
+.mc-inv-left,
+.mc-inv-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.mc-armor-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  max-width: 260px;
+}
+
+.mc-armor-placeholder {
+  font-size: 10px;
+  color: #8c8476;
+  font-weight: 600;
+}
+
+.mc-inv-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+}
+
+.mc-cat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mc-cat-btn {
+  height: 28px;
+  padding: 0 9px;
+  background: #2f2c28;
+  color: #cbc2b2;
+  border: 1px solid #4a433a;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mc-cat-btn.active {
+  background: #4e8c39;
+  color: #ffffff;
+  border-color: #74bf5a;
+}
+
+.mc-recipe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 310px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.mc-recipe-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 7px 10px;
+  background: #2c2925;
+  border: 1px solid #474139;
+  color: #f3efe6;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mc-recipe-row.craftable {
+  border-color: #5b9944;
+  background: #2a3326;
+}
+
+.mc-recipe-row.craftable:hover {
+  background: #33422d;
+}
+
+.mc-recipe-row.locked {
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+
+.mc-recipe-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mc-recipe-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.mc-recipe-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f8f4ea;
+}
+
+.mc-recipe-ing {
+  font-size: 11px;
+  color: #bcb3a2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mc-recipe-cta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8ee673;
+}
+
+.mc-recipe-row.locked .mc-recipe-cta {
+  color: #9e9588;
+}
+
+/* Furnace */
+.mc-furnace-stage {
+  display: grid;
+  grid-template-columns: 1fr 140px 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  background: #1a1816;
+  border: 1px solid #3c362f;
+}
+
+.mc-furnace-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.mc-slot-lg {
+  width: 58px;
+  height: 58px;
+}
+
+.mc-furnace-meter,
+.mc-furnace-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  font-size: 11px;
+  color: #cfc6b5;
+}
+
+.mc-meter-bar {
+  width: 100%;
+  height: 8px;
+  background: #11100f;
+  border: 1px solid #494239;
+}
+
+.mc-meter-fill {
+  height: 100%;
+}
+
+.mc-meter-fill.mc-fire {
+  background: #f57c24;
+}
+
+.mc-meter-fill.mc-cook {
+  background: #67d65c;
+}
+
+.mc-furnace-hint {
+  font-size: 11px;
+  color: #bdb4a4;
+  line-height: 1.45;
+}
+
+/* Advancements Guide */
+.mc-guide-tip {
+  padding: 0.75rem;
+  background: #1a1916;
+  border: 1px solid #4c4338;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #e6dfd1;
+}
+
+.mc-adv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.mc-adv-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 8px 10px;
+  background: #1b1a17;
+  border: 1px solid #3b352e;
+}
+
+.mc-adv-row.done {
+  border-color: #5b9944;
+  background: #232d1f;
+}
+
+.mc-adv-check {
+  font-weight: 800;
+  color: #8ee673;
+  font-size: 14px;
+}
+
+.mc-adv-row:not(.done) .mc-adv-check {
+  color: #7c7468;
+}
+
+.mc-adv-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f6f1e6;
+}
+
+.mc-adv-desc {
+  font-size: 11px;
+  color: #bdb3a3;
+  margin-top: 2px;
+}
+
+/* Pause & Death Modals */
+.mc-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.mc-stat-box {
+  background: #191715;
+  border: 1px solid #3f3932;
+  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.mc-stat-box span {
+  font-size: 11px;
+  color: #afa696;
+}
+
+.mc-stat-box strong {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
+  color: #f8f4ea;
+}
+
+.mc-modal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.mc-death-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: #ef5350;
+  text-align: center;
+}
+
+.mc-death-cause {
+  margin: 0;
+  font-size: 14px;
+  color: #dfd7c8;
+  text-align: center;
+}
+
+.mc-empty-note {
+  font-size: 13px;
+  color: #cbc2b2;
+  padding: 1rem;
+  background: #1a1816;
+  border: 1px solid #3f3932;
+}
+
+/* Responsive Mobile / Compact Desktop */
+@media (max-width: 760px) {
+  .mc-inv-layout {
+    grid-template-columns: 1fr;
+  }
+  .mc-adv-grid {
+    grid-template-columns: 1fr;
+  }
+  .mc-top-left {
+    font-size: 11px;
+    padding: 4px 8px;
+    max-width: 55vw;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .mc-util-btn {
+    padding: 0 7px;
+    font-size: 10px;
+  }
+  .mc-hotbar-slot,
+  .mc-inv-slot {
+    min-width: 32px;
+    min-height: 32px;
+  }
+  .mc-pip-svg {
+    width: 12px;
+    height: 12px;
+  }
+}
